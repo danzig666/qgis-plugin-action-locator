@@ -1,0 +1,10 @@
+[general]
+name=PAL Dummy Tools
+description=Test fixture
+about=Test fixture
+version=0.1
+qgisMinimumVersion=3.0
+qgisMaximumVersion=4.99
+supportsQt6=True
+author=test
+email=test@example.com

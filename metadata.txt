@@ -1,0 +1,31 @@
+[general]
+name=Plugin Action Locator
+description=Search and run installed plugin actions from the QGIS Locator bar.
+about=Adds "plug" and "plg" Locator filters that search every command exposed by your loaded plugins - in the Plugins menu (including nested submenus) and on plugin toolbars - and run the original action. Type "plug buffer" in the Locator (Ctrl+K) instead of hunting through menus. Works with QGIS 3 (Qt5) and QGIS 4 (Qt6).
+version=1.1.0
+qgisMinimumVersion=3.22
+qgisMaximumVersion=4.99
+supportsQt6=True
+author=Danzig
+email=danzig666@users.noreply.github.com
+homepage=https://github.com/danzig666/qgis-plugin-action-locator
+tracker=https://github.com/danzig666/qgis-plugin-action-locator/issues
+repository=https://github.com/danzig666/qgis-plugin-action-locator
+tags=locator,search,plugins,actions,productivity,keyboard,launcher,qt6
+category=Plugins
+icon=icon.svg
+experimental=False
+deprecated=False
+hasProcessingProvider=False
+changelog=
+    1.1.0
+    - QGIS 4 / Qt6 support: supportsQt6 and qgisMaximumVersion=4.99 in metadata.
+    - Fix: activating a result did nothing on QGIS >= 3.18 / 4.x (QgsLocatorResult.userData is a method there).
+    - Fix: built-in QGIS toolbar commands (digitizing, labeling, annotations, snapping, ...) and dock-panel toolbars were listed as plugin actions.
+    - Plugin actions placed on built-in QGIS toolbars are still found when a loaded plugin owns them.
+    - Fix: a result from a plugin that was just unloaded could still trigger its orphaned action.
+    - Robust Qt object identity (C++ address instead of Python id()) for core-action exclusion and ownership.
+    - Qt6-safe submenu detection (QMenu.menuInAction fallback).
+    - Automated in-QGIS integration test harness (tests/qgis_integration).
+    1.0.1
+    - Initial public version.
