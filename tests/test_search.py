@@ -30,6 +30,13 @@ class SearchTest(unittest.TestCase):
             function_path="Analysis > Network > Shortest Path")
         self.assertTrue(query_matches(record, "network"))
 
+    def test_menu_title_different_from_plugin_name(self):
+        record = SearchRecord(
+            owner="Real Plugin Name", function_path="Export",
+            menu_source="Menu Title > Export")
+        self.assertTrue(query_matches(record, "menu title"))
+        self.assertTrue(query_matches(record, "title export"))
+
     def test_multi_token_partial_match(self):
         record = SearchRecord(function_path="Multiple Ring Buffer")
         self.assertTrue(query_matches(record, "ring buf"))

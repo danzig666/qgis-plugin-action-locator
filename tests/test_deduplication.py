@@ -93,6 +93,16 @@ class DeduplicationTest(unittest.TestCase):
         self.assertEqual(
             "Export > Export selected features", records[0].function_path)
 
+    def test_enabled_duplicate_is_the_one_triggered(self):
+        disabled, enabled = FakeAction(), FakeAction()
+        first = candidate(disabled, menu="Example Plugin > Export")
+        first.enabled = False
+        records = deduplicate_candidates([
+            first, candidate(enabled, toolbar="Example Toolbar")])
+        self.assertEqual(1, len(records))
+        self.assertTrue(records[0].enabled)
+        self.assertIs(enabled, records[0].action)
+
     def test_metadata_owner_preferred_over_toolbar_title(self):
         action = FakeAction()
         records = deduplicate_candidates([

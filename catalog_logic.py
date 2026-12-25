@@ -120,6 +120,9 @@ def merge_candidates(target, incoming):
 
     if not _has_icon(target.icon) and _has_icon(incoming.icon):
         target.icon = incoming.icon
+    if incoming.enabled and not target.enabled:
+        # Trigger the one that works, not the disabled duplicate.
+        target.action = incoming.action
     target.enabled = target.enabled or incoming.enabled
     target.visible = target.visible or incoming.visible
     target.checkable = target.checkable or incoming.checkable

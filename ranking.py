@@ -15,6 +15,7 @@ def searchable_text(record):
         record.tooltip,
         record.status_tip,
         record.toolbar_source,
+        record.menu_source,
     )
     return normalize_text(" ".join(value or "" for value in values))
 

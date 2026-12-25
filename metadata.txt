@@ -2,7 +2,7 @@
 name=Plugin Action Locator
 description=Search and run installed plugin actions from the QGIS Locator bar.
 about=Adds "plug" and "plg" Locator filters that search every command exposed by your loaded plugins - in the Plugins menu (including nested submenus) and on plugin toolbars - and run the original action. Type "plug buffer" in the Locator (Ctrl+K) instead of hunting through menus. Works with QGIS 3 (Qt5) and QGIS 4 (Qt6).
-version=1.1.0
+version=1.1.1
 qgisMinimumVersion=3.22
 qgisMaximumVersion=4.99
 supportsQt6=True
@@ -18,6 +18,9 @@ experimental=False
 deprecated=False
 hasProcessingProvider=False
 changelog=
+    1.1.1
+    - Fix: actions were not found by the title of their submenu in the Plugins menu if it differs from the plugin's name.
+    - Fix: if a command exists twice and one copy is disabled, the working one is started.
     1.1.0
     - QGIS 4 / Qt6 support: supportsQt6 and qgisMaximumVersion=4.99 in metadata.
     - Fix: activating a result did nothing on QGIS >= 3.18 / 4.x (QgsLocatorResult.userData is a method there).
